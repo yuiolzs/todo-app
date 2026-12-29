@@ -8,6 +8,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:todo_app/main.dart';
 import 'package:todo_app/models/todo.dart';
@@ -23,6 +24,7 @@ void main() {
   });
 
   testWidgets('TODO can be deleted after confirmation', (WidgetTester tester) async {
+    await initializeDateFormatting('ja');
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final service = TodoService(prefs);
