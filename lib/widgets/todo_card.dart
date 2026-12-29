@@ -5,10 +5,12 @@ import '../models/todo.dart';
 class TodoCard extends StatelessWidget {
   final Todo todo;                // 表示する Todo データ
   final VoidCallback? onToggle;   // 完了トグル用コールバック（任意）
+  final VoidCallback? onDelete;
   const TodoCard({
     super.key,
     required this.todo,
     this.onToggle,
+    this.onDelete,
   });
 
   @override
@@ -72,6 +74,11 @@ class TodoCard extends StatelessWidget {
                         ),
                       ],
               ),
+            ),
+            IconButton(
+              tooltip: 'TODOを削除',
+              onPressed: onDelete,
+              icon: const Icon(Icons.delete_outline, color: Colors.white),
             ),
           ],
         ),

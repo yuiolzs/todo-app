@@ -59,6 +59,33 @@ class TodoListState extends State<TodoList> {
     await widget.todoService.saveTodos(_todos);
   }
 
+  Future<void> _confirmDelete(Todo todo) async {
+    final shouldDelete = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('TODOを削除しますか？'),
+        content: Text('「${todo.title}」を削除します。この操作は取り消せません。'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('キャンセル'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('削除'),
+          ),
+        ],
+      ),
+    );
+
+    if (shouldDelete != true) return;
+
+    setState(() {
+      _todos.removeWhere((item) => item.id == todo.id);
+    });
+    await widget.todoService.saveTodos(_todos);
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_isLoading) { // 読込中はローディングインジケーターを表示
@@ -76,6 +103,7 @@ class TodoListState extends State<TodoList> {
           child: TodoCard(
             todo: todo,
             onToggle: () => _toggleTodo(todo), // 完了状態を切り替える処理を追加
+            onDelete: () => _confirmDelete(todo),
           ),
         );
       },
